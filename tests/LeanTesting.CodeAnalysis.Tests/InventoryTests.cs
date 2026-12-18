@@ -112,6 +112,17 @@ public class InventoryTests
         Assert.Equal(files.Single().Methods, read.Single().Methods);
     }
 
+    [Fact]
+    public void ContentHash_IgnoresCrlfLineEndings()
+    {
+        var lf = System.Text.Encoding.UTF8.GetBytes("class A\n{\n}\n");
+        var crlf = System.Text.Encoding.UTF8.GetBytes("class A\r\n{\r\n}\r\n");
+
+        Assert.Equal(MethodInventory.Sha256(lf), MethodInventory.ContentHash(lf));
+        Assert.Equal(MethodInventory.ContentHash(lf), MethodInventory.ContentHash(crlf));
+        Assert.NotEqual(MethodInventory.ContentHash(lf), MethodInventory.ContentHash(System.Text.Encoding.UTF8.GetBytes("class B\n{\n}\n")));
+    }
+
     [Theory]
     [InlineData("**/*.cs", "src/a/b.cs", true)]
     [InlineData("**/*.cs", "b.cs", true)]

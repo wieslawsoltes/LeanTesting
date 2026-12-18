@@ -97,7 +97,7 @@ public static class MethodInventory
             methods.Add(new MethodInfo(name, span.StartLinePosition.Line + 1, span.EndLinePosition.Line + 1, CountDecisions(body)));
         }
 
-        return new SourceFileInfo(relativePath, Sha256(bytes), text.Split('\n').Length, methods);
+        return new SourceFileInfo(relativePath, ContentHash(bytes), text.Split('\n').Length, methods);
     }
 
     /// <summary>Lower-case hex SHA-256 of <paramref name="bytes"/>.</summary>
@@ -105,6 +105,41 @@ public static class MethodInventory
     {
         using var sha = SHA256.Create();
         return Convert.ToHexString(sha.ComputeHash(bytes)).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// The inventory's content hash: SHA-256 of the file with CRLF line endings normalised to LF, so a
+    /// Windows checkout (<c>core.autocrlf</c>) hashes like the committed LF file.
+    /// </summary>
+    public static string ContentHash(byte[] bytes)
+    {
+        var crlf = false;
+        for (var i = 0; i + 1 < bytes.Length; i++)
+        {
+            if (bytes[i] == '\r' && bytes[i + 1] == '\n')
+            {
+                crlf = true;
+                break;
+            }
+        }
+
+        if (!crlf)
+        {
+            return Sha256(bytes);
+        }
+
+        var normalised = new List<byte>(bytes.Length);
+        for (var i = 0; i < bytes.Length; i++)
+        {
+            if (bytes[i] == '\r' && i + 1 < bytes.Length && bytes[i + 1] == '\n')
+            {
+                continue;
+            }
+
+            normalised.Add(bytes[i]);
+        }
+
+        return Sha256(normalised.ToArray());
     }
 
     /// <summary>Builds the inventory of every production file.</summary>

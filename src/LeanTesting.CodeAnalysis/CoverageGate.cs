@@ -103,7 +103,7 @@ public static class CoverageGate
             {
                 errors.Add($"{file.Path}: in the inventory but missing (run: leantesting inventory)");
             }
-            else if (MethodInventory.Sha256(File.ReadAllBytes(path)) != file.Sha256)
+            else if (MethodInventory.ContentHash(File.ReadAllBytes(path)) != file.Sha256)
             {
                 errors.Add($"{file.Path}: inventory is stale (run: leantesting inventory)");
             }
