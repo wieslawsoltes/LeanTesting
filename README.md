@@ -9,14 +9,14 @@ and CI check the links, and tests replay and fuzz the code against the executabl
 [![CI](https://github.com/wieslawsoltes/LeanTesting/actions/workflows/ci.yml/badge.svg)](https://github.com/wieslawsoltes/LeanTesting/actions/workflows/ci.yml)
 Documentation: <https://wieslawsoltes.github.io/LeanTesting/>
 
-| Package | Purpose |
-|---|---|
-| `LeanTesting.Tool` | `leantesting` .NET tool: Roslyn method inventory, proof coverage (Markdown, JSON, Cobertura, lcov, SARIF), ratchet gate, source contracts, verbatim file splitting with anchor remapping |
-| `LeanTesting.Analyzers` | compile-time checks of `[LeanLaw]` annotations (LT0001, LT0002), uncovered-method diagnostics (LT0003), generated `LeanLaws` catalog |
-| `LeanTesting.Xunit` / `LeanTesting.Xunit.V3` | `[LeanVectors]` theory data (one case per Lean-exported row), `[VerifiesLaw]` traits, `LeanAssert` |
-| `LeanTesting.Testing` | framework-neutral vectors, exact rationals, Lean oracle client and differential testing |
-| `LeanTesting.CodeAnalysis` | the library behind the tool, analyzers and test helpers |
-| Lean package (`lean/`) | `LawEntry`, the kernel-axiom auditor that writes the laws manifest, a JSON-lines oracle server, vector export |
+| Package | NuGet | Purpose |
+|---|---|---|
+| `LeanTesting.Tool` | [![NuGet](https://img.shields.io/nuget/v/LeanTesting.Tool.svg)](https://www.nuget.org/packages/LeanTesting.Tool) [![Downloads](https://img.shields.io/nuget/dt/LeanTesting.Tool.svg)](https://www.nuget.org/packages/LeanTesting.Tool) | `leantesting` .NET tool: Roslyn method inventory, proof coverage (Markdown, JSON, Cobertura, lcov, SARIF), ratchet gate, source contracts, verbatim file splitting with anchor remapping |
+| `LeanTesting.Analyzers` | [![NuGet](https://img.shields.io/nuget/v/LeanTesting.Analyzers.svg)](https://www.nuget.org/packages/LeanTesting.Analyzers) [![Downloads](https://img.shields.io/nuget/dt/LeanTesting.Analyzers.svg)](https://www.nuget.org/packages/LeanTesting.Analyzers) | compile-time checks of `[LeanLaw]` annotations (LT0001, LT0002), uncovered-method diagnostics (LT0003), generated `LeanLaws` catalog |
+| `LeanTesting.Xunit` / `LeanTesting.Xunit.V3` | [![NuGet](https://img.shields.io/nuget/v/LeanTesting.Xunit.svg)](https://www.nuget.org/packages/LeanTesting.Xunit) [![Downloads](https://img.shields.io/nuget/dt/LeanTesting.Xunit.svg)](https://www.nuget.org/packages/LeanTesting.Xunit)<br>[![NuGet](https://img.shields.io/nuget/v/LeanTesting.Xunit.V3.svg)](https://www.nuget.org/packages/LeanTesting.Xunit.V3) [![Downloads](https://img.shields.io/nuget/dt/LeanTesting.Xunit.V3.svg)](https://www.nuget.org/packages/LeanTesting.Xunit.V3) | `[LeanVectors]` theory data (one case per Lean-exported row), `[VerifiesLaw]` traits, `LeanAssert` |
+| `LeanTesting.Testing` | [![NuGet](https://img.shields.io/nuget/v/LeanTesting.Testing.svg)](https://www.nuget.org/packages/LeanTesting.Testing) [![Downloads](https://img.shields.io/nuget/dt/LeanTesting.Testing.svg)](https://www.nuget.org/packages/LeanTesting.Testing) | framework-neutral vectors, exact rationals, Lean oracle client and differential testing |
+| `LeanTesting.CodeAnalysis` | [![NuGet](https://img.shields.io/nuget/v/LeanTesting.CodeAnalysis.svg)](https://www.nuget.org/packages/LeanTesting.CodeAnalysis) [![Downloads](https://img.shields.io/nuget/dt/LeanTesting.CodeAnalysis.svg)](https://www.nuget.org/packages/LeanTesting.CodeAnalysis) | the library behind the tool, analyzers and test helpers |
+| Lean package (`lean/`) | Lake: `git` + `subDir = "lean"` | `LawEntry`, the kernel-axiom auditor that writes the laws manifest, a JSON-lines oracle server, vector export |
 
 ```bash
 dotnet tool install -g LeanTesting.Tool
