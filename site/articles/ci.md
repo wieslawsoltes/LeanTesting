@@ -29,7 +29,7 @@ jobs:
           lake env lean --run Audit.lean write
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: 10.0.x }
-      - run: dotnet tool install -g Lean.Testing.Tool
+      - run: dotnet tool install -g Soltes.LeanTesting.Tool
       - name: Gate
         run: leantesting verify --github
       - name: Proof coverage for code scanning

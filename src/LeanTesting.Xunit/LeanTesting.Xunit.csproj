@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <IsPackable>true</IsPackable>
-    <PackageId>Lean.Testing.Xunit</PackageId>
+    <PackageId>Soltes.LeanTesting.Xunit</PackageId>
     <RootNamespace>LeanTesting.Xunit</RootNamespace>
     <Description>xUnit v2 integration for Lean 4 proof suites: [LeanVectors] theory data from Lean-exported conformance vectors (one test case per row), the [VerifiesLaw] trait linking tests to theorems, and LeanAssert for proof coverage, contracts, inventory freshness and differential testing against a Lean oracle.</Description>
   </PropertyGroup>
