@@ -4,12 +4,14 @@ title: "LeanTesting Guide"
 
 # LeanTesting Guide
 
-LeanTesting connects a .NET code base to a Lean 4 proof suite. Start with **Getting started**, then
-read the page for the piece you use.
+LeanTesting connects a .NET code base to a Lean 4 proof suite. New to Lean? Begin with
+**Lean 4 for .NET developers**. Then start with **Getting started** and read the page for the
+piece you use.
 
 {.table}
 | Page |
 |---|
+| [Lean 4 for .NET developers](lean-for-dotnet.md) |
 | [Getting started](getting-started.md) |
 | [Architecture and integration points](architecture.md) |
 | [Configuration (leantesting.json)](configuration.md) |

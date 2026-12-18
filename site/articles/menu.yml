@@ -1,5 +1,6 @@
 doc:
   - {path: readme.md, title: "<i class='bi bi-book' aria-hidden='true'></i> Guide"}
+  - {path: lean-for-dotnet.md, title: "<i class='bi bi-lightbulb' aria-hidden='true'></i> Lean 4 for .NET developers"}
   - {path: getting-started.md, title: "<i class='bi bi-rocket-takeoff' aria-hidden='true'></i> Getting started"}
   - {path: architecture.md, title: "<i class='bi bi-diagram-3' aria-hidden='true'></i> Architecture and integration points"}
   - {path: configuration.md, title: "<i class='bi bi-sliders' aria-hidden='true'></i> Configuration (leantesting.json)"}

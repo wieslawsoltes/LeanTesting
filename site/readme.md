@@ -21,4 +21,6 @@ the executable Lean models.
 | [`LeanTesting.CodeAnalysis`](articles/coverage.md) | the library behind all of the above |
 | [Lean package](articles/lean-package.md) | `LawEntry`, the kernel-axiom auditor, the JSON-lines oracle server and vector export |
 
-Start with [Getting started](articles/getting-started.md), or read [how the pieces fit together](articles/architecture.md).
+New to Lean? Read [Lean 4 for .NET developers](articles/lean-for-dotnet.md) for what proofs are and what they
+solve for C# code bases. Then start with [Getting started](articles/getting-started.md), or read
+[how the pieces fit together](articles/architecture.md).
