@@ -17,13 +17,13 @@ dotnet tool install -g Soltes.LeanTesting.Tool
 In the projects you prove:
 
 ```xml
-<PackageReference Include="Soltes.LeanTesting.Analyzers" Version="0.1.0" PrivateAssets="all" />
+<PackageReference Include="Soltes.LeanTesting.Analyzers" Version="0.2.0" PrivateAssets="all" />
 ```
 
-In the test project (xUnit v2; use the `Soltes.LeanTesting.Xunit.V3` package for xUnit v3):
+In the test project (xUnit v2; use `Soltes.LeanTesting.Xunit.V3` for xUnit v3 or `Soltes.LeanTesting.Xunit.V4` for xUnit v4):
 
 ```xml
-<PackageReference Include="Soltes.LeanTesting.Xunit" Version="0.1.0" />
+<PackageReference Include="Soltes.LeanTesting.Xunit" Version="0.2.0" />
 ```
 
 Lean 4 is installed with [elan](https://github.com/leanprover/elan). Add the Lean package to your

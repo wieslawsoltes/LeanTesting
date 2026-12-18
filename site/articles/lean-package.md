@@ -11,7 +11,7 @@ only, no Mathlib). Require it from your proof project:
 [[require]]
 name = "LeanTesting"
 git = "https://github.com/wieslawsoltes/LeanTesting"
-rev = "v0.1.0"
+rev = "v0.2.0"
 subDir = "lean"
 ```
 

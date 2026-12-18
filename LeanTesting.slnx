@@ -5,6 +5,7 @@
     <Project Path="src/LeanTesting.Testing/LeanTesting.Testing.csproj" />
     <Project Path="src/LeanTesting.Xunit/LeanTesting.Xunit.csproj" />
     <Project Path="src/LeanTesting.Xunit.V3/LeanTesting.Xunit.V3.csproj" />
+    <Project Path="src/LeanTesting.Xunit.V4/LeanTesting.Xunit.V4.csproj" />
     <Project Path="src/LeanTesting.Analyzers/LeanTesting.Analyzers.csproj" />
   </Folder>
   <Folder Name="/samples/">
@@ -15,5 +16,6 @@
     <Project Path="tests/LeanTesting.Analyzers.Tests/LeanTesting.Analyzers.Tests.csproj" />
     <Project Path="tests/LeanTesting.Xunit.Tests/LeanTesting.Xunit.Tests.csproj" />
     <Project Path="tests/LeanTesting.Xunit.V3.Tests/LeanTesting.Xunit.V3.Tests.csproj" />
+    <Project Path="tests/LeanTesting.Xunit.V4.Tests/LeanTesting.Xunit.V4.Tests.csproj" />
   </Folder>
 </Solution>

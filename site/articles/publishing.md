@@ -14,7 +14,7 @@ One-time setup:
 1. On nuget.org, open **Trusted Publishing** for the account that owns the packages and add a
    policy for owner `wieslawsoltes`, repository `LeanTesting`, workflow file `release.yml`,
    environment `nuget`.
-2. Push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
+2. Push a tag: `git tag v0.2.0 && git push origin v0.2.0`.
 
 GitHub creates the `nuget` environment on the first run; add required reviewers to it if releases
 should wait for approval. The login uses the nuget.org profile `wieslawsoltes`; set the repository
@@ -52,4 +52,4 @@ owner, which is the prefix owner.
 The workflow also attaches the `.nupkg`/`.snupkg` files to a GitHub release. Pull-request builds
 produce `0.1.0-ci.<run>` packages as artifacts.
 
-The Lean package follows the same tags; require it with `rev = "v0.1.0"` and `subDir = "lean"`.
+The Lean package follows the same tags; require it with `rev = "v0.2.0"` and `subDir = "lean"`.

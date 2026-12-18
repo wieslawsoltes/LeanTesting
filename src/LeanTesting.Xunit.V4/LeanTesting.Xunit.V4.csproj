@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>Soltes.LeanTesting.Xunit.V4</PackageId>
+    <AssemblyName>LeanTesting.Xunit.V4</AssemblyName>
+    <RootNamespace>LeanTesting.Xunit</RootNamespace>
+    <Description>xUnit v4 integration for Lean 4 proof suites (built against the xunit.v3 4.x packages): [LeanVectors] theory data from Lean-exported conformance vectors (one test case per row), the [VerifiesLaw] trait linking tests to theorems, and LeanAssert for proof coverage, contracts, inventory freshness and differential testing against a Lean oracle.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- xUnit v4 ships under the xunit.v3* package IDs as versions 4.x. -->
+    <PackageReference Include="xunit.v3.extensibility.core" VersionOverride="$(XunitV4Version)" />
+    <PackageReference Include="xunit.v3.assert" VersionOverride="$(XunitV4Version)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../LeanTesting.Testing/LeanTesting.Testing.csproj" />
+    <!-- Same API surface as the v3 integration. -->
+    <Compile Include="../LeanTesting.Xunit.V3/*.cs" />
+    <Compile Include="../Shared/LeanAssert.cs" Link="LeanAssert.cs" />
+  </ItemGroup>
+</Project>

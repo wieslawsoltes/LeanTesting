@@ -1,5 +1,9 @@
 <Project>
   <PropertyGroup>
+    <!-- xUnit v4 ships under the xunit.v3* package IDs; used through VersionOverride by the V4 projects. -->
+    <XunitV4Version>4.0.4</XunitV4Version>
+  </PropertyGroup>
+  <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>

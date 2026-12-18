@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <DefineConstants>$(DefineConstants);XUNIT_V3;XUNIT_V4</DefineConstants>
+    <!-- xUnit 4 turns on Microsoft.Testing.Platform by default; the .NET 10 SDK no longer runs it
+         through VSTest, so keep this project on the VSTest runner like the other test projects. -->
+    <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" VersionOverride="$(XunitV4Version)" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="coverlet.collector" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/LeanTesting.Xunit.V4/LeanTesting.Xunit.V4.csproj" />
+    <ProjectReference Include="../../samples/Calculator/Calculator.csproj" />
+    <Compile Include="../Shared/*.cs" />
+  </ItemGroup>
+</Project>
