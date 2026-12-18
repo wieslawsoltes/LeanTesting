@@ -1,0 +1,34 @@
+{
+  "suite": "LeanTestingExample",
+  "leanVersion": "4.36.0",
+  "lawCount": 2,
+  "totalTheorems": 11,
+  "laws": [
+  {
+    "theorem": "LeanTestingExample.Clamp.clamp_within",
+    "kind": "impl",
+    "specRefs": [],
+    "leanModule": "LeanTestingExample.Clamp",
+    "leanFile": "lean/LeanTestingExample/Clamp.lean",
+    "subsystem": "Calculator",
+    "sourceFile": "samples/Calculator/Calculator.cs",
+    "sourceLines": "L7-L21",
+    "summary": "Clamp stays within [lo, hi].",
+    "quantified": true,
+    "axioms": ["Classical.choice", "Quot.sound", "propext"]
+  },
+  {
+    "theorem": "LeanTestingExample.Clamp.clamp_idempotent",
+    "kind": "impl",
+    "specRefs": [],
+    "leanModule": "LeanTestingExample.Clamp",
+    "leanFile": "lean/LeanTestingExample/Clamp.lean",
+    "subsystem": "Calculator",
+    "sourceFile": "samples/Calculator/Calculator.cs",
+    "sourceLines": "L7-L21",
+    "summary": "Clamping twice changes nothing.",
+    "quantified": true,
+    "axioms": ["Quot.sound", "propext"]
+  }
+  ]
+}

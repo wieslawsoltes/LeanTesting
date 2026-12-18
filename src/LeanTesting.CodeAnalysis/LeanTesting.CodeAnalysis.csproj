@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>LeanTesting.CodeAnalysis</PackageId>
+    <Description>Roslyn-based bridge between C# code bases and Lean 4 proof suites: method inventories with decision points, law-anchor coverage with a ratchet gate, Cobertura/lcov/Markdown proof-coverage reports, source-contract checks, and verbatim file splitting with proof-anchor remapping.</Description>
+    <RootNamespace>LeanTesting.CodeAnalysis</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/MethodShapes.cs" Link="MethodShapes.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LeanTesting.CodeAnalysis.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- LT0003 as a build error: every method with branches must be covered by a Lean law. -->
+    <WarningsAsErrors>$(WarningsAsErrors);LT0001;LT0002;LT0003</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- In a consuming project this is a PackageReference to LeanTesting.Analyzers. -->
+    <ProjectReference Include="../../src/LeanTesting.Analyzers/LeanTesting.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <AdditionalFiles Include="../../lean/generated/laws-manifest.json" />
+  </ItemGroup>
+</Project>

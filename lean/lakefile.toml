@@ -1,0 +1,22 @@
+name = "LeanTesting"
+version = "0.1.0"
+defaultTargets = ["LeanTesting", "leantesting_example_oracle", "leantesting_example_audit"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "LeanTesting"
+
+[[lean_lib]]
+name = "LeanTestingExample"
+
+[[lean_exe]]
+name = "leantesting_example_oracle"
+root = "LeanTestingExample.OracleMain"
+
+[[lean_exe]]
+name = "leantesting_example_audit"
+root = "LeanTestingExample.AuditMain"

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://wieslawsoltes.github.io/LeanTesting/schema/leantesting.schema.json",
+  "leanDirectory": "lean",
+  "leanSources": [ "lean/LeanTestingExample" ],
+  "sources": {
+    "roots": [ "samples/Calculator" ],
+    "include": [ "**/*.cs" ],
+    "exclude": [ "**/obj/**", "**/bin/**" ]
+  },
+  "inventory": "lean/method_inventory.json",
+  "lawsManifest": "lean/generated/laws-manifest.json",
+  "contracts": "lean/contracts.json",
+  "coverageBaseline": "lean/method_coverage_baseline.json",
+  "conformanceVectors": "lean/generated/conformance_vectors.json"
+}

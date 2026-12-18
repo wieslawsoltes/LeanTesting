@@ -1,0 +1,15 @@
+bin/
+obj/
+artifacts/
+TestResults/
+coverage/
+*.user
+.vs/
+.idea/
+lean/.lake/
+lean/build/
+samples/*/.lake/
+docs/_site/
+docs/api/*.yml
+docs/api/.manifest
+.DS_Store

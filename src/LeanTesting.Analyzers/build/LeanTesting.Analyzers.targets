@@ -1,0 +1,11 @@
+<Project>
+  <!-- Evaluated after the project file, so properties set there take effect. -->
+  <PropertyGroup>
+    <LeanTestingRoot Condition="'$(LeanTestingRoot)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', 'leantesting.json'))</LeanTestingRoot>
+    <LeanTestingLawsManifest Condition="'$(LeanTestingLawsManifest)' == '' and '$(LeanTestingRoot)' != ''">$(LeanTestingRoot)/formal/build/laws-manifest.json</LeanTestingLawsManifest>
+    <LeanTestingLawCatalog Condition="'$(LeanTestingLawCatalog)' == ''">true</LeanTestingLawCatalog>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(LeanTestingLawsManifest)' != '' and Exists('$(LeanTestingLawsManifest)')">
+    <AdditionalFiles Include="$(LeanTestingLawsManifest)" LeanTestingKind="LawsManifest" />
+  </ItemGroup>
+</Project>

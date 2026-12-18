@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <RollForward>Major</RollForward>
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>leantesting</ToolCommandName>
+    <PackageId>LeanTesting.Tool</PackageId>
+    <AssemblyName>leantesting</AssemblyName>
+    <RootNamespace>LeanTesting.Tool</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Description>The leantesting .NET tool: method inventory, Lean proof coverage (Markdown, JSON, Cobertura, lcov), ratchet gate, source contracts, and verbatim file splitting with proof-anchor remapping.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../LeanTesting.CodeAnalysis/LeanTesting.CodeAnalysis.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LeanTesting.CodeAnalysis.Tests" />
+  </ItemGroup>
+</Project>

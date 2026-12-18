@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LeanTesting.CodeAnalysis/LeanTesting.CodeAnalysis.csproj" />
+    <Project Path="src/LeanTesting.Tool/LeanTesting.Tool.csproj" />
+    <Project Path="src/LeanTesting.Testing/LeanTesting.Testing.csproj" />
+    <Project Path="src/LeanTesting.Xunit/LeanTesting.Xunit.csproj" />
+    <Project Path="src/LeanTesting.Xunit.V3/LeanTesting.Xunit.V3.csproj" />
+    <Project Path="src/LeanTesting.Analyzers/LeanTesting.Analyzers.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Calculator/Calculator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LeanTesting.CodeAnalysis.Tests/LeanTesting.CodeAnalysis.Tests.csproj" />
+    <Project Path="tests/LeanTesting.Analyzers.Tests/LeanTesting.Analyzers.Tests.csproj" />
+    <Project Path="tests/LeanTesting.Xunit.Tests/LeanTesting.Xunit.Tests.csproj" />
+    <Project Path="tests/LeanTesting.Xunit.V3.Tests/LeanTesting.Xunit.V3.Tests.csproj" />
+  </Folder>
+</Solution>

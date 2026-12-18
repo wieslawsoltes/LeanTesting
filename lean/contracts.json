@@ -1,0 +1,10 @@
+{
+  "contracts": [
+    {
+      "id": "example.calculator.clamp_lower",
+      "file": "samples/Calculator/Calculator.cs",
+      "pattern": "if \\(x < lo\\)\\s*\\{\\s*return lo;",
+      "law": "LeanTestingExample.Clamp.clamp_within"
+    }
+  ]
+}

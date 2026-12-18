@@ -1,0 +1,8 @@
+{
+ "complete": [
+  "samples/Calculator/Calculator.cs"
+ ],
+ "minimum": {
+  "samples/Calculator/Calculator.cs": 1
+ }
+}

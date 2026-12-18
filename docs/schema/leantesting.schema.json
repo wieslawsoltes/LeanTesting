@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://wieslawsoltes.github.io/LeanTesting/schema/leantesting.schema.json",
+  "title": "leantesting.json",
+  "description": "Settings of a LeanTesting project. Paths are relative to this file's directory.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "leanDirectory": { "type": "string", "default": "formal", "description": "Lean (Lake) project with the proofs." },
+    "leanSources": { "type": "array", "items": { "type": "string" }, "description": "Directories whose .lean files remap-anchors rewrites (default: leanDirectory)." },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "manifest": { "type": "string", "description": "Unit manifest with units[].path and excludedFiles." },
+        "roots": { "type": "array", "items": { "type": "string" }, "default": [ "src" ] },
+        "include": { "type": "array", "items": { "type": "string" }, "default": [ "**/*.cs" ] },
+        "exclude": { "type": "array", "items": { "type": "string" }, "default": [ "**/obj/**", "**/bin/**" ] }
+      },
+      "additionalProperties": false
+    },
+    "inventory": { "type": "string", "default": "formal/method_inventory.json" },
+    "lawsManifest": { "type": "string", "default": "formal/build/laws-manifest.json" },
+    "contracts": { "type": "string", "default": "formal/contracts.json" },
+    "coverageBaseline": { "type": "string", "default": "formal/method_coverage_baseline.json" },
+    "conformanceVectors": { "type": "string", "default": "formal/conformance_vectors.json" },
+    "preprocessorSymbols": { "type": "array", "items": { "type": "string" } },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "kinds": { "type": "array", "items": { "type": "string" }, "default": [ "impl", "backend", "perf", "memory" ] },
+        "minDecisions": { "type": "integer", "minimum": 0, "default": 1 },
+        "minOverlap": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
+        "maxLengthFactor": { "type": "integer", "minimum": 1, "default": 2 },
+        "maxLengthSlack": { "type": "integer", "minimum": 0, "default": 10 },
+        "familyPattern": { "type": "string", "default": "\\.Part\\d+\\.cs$" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

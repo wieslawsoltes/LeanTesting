@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <PackageId>LeanTesting.Analyzers</PackageId>
+    <RootNamespace>LeanTesting.Analyzers</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <DevelopmentDependency>true</DevelopmentDependency>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <Description>Roslyn analyzers and a source generator that connect C# code to a Lean 4 proof suite at compile time: [LeanLaw] annotations checked against the audited laws manifest (LT0001/LT0002), uncovered-method diagnostics (LT0003), and a generated, strongly typed LeanLaws catalog of theorem names.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="4.8.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/MethodShapes.cs" Link="MethodShapes.cs" />
+    <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+    <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(OutputPath)\$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    <None Include="build/LeanTesting.Analyzers.props" Pack="true" PackagePath="build" />
+    <None Include="build/LeanTesting.Analyzers.targets" Pack="true" PackagePath="build" />
+    <None Include="build/LeanTesting.Analyzers.props" Pack="true" PackagePath="buildTransitive" />
+    <None Include="build/LeanTesting.Analyzers.targets" Pack="true" PackagePath="buildTransitive" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LeanTesting.Analyzers.Tests" />
+  </ItemGroup>
+</Project>

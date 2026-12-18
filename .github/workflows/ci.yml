@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  lean:
+    name: Lean package (build, audit, freshness)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan/toolchains
+            lean/.lake
+          key: lean-${{ runner.os }}-${{ hashFiles('lean/lean-toolchain', 'lean/lakefile.toml', 'lean/**/*.lean') }}
+          restore-keys: lean-${{ runner.os }}-
+      - name: Build (warnings are errors)
+        working-directory: lean
+        run: lake build
+      - name: Audit example laws and regenerate vectors
+        working-directory: lean
+        run: lake exe leantesting_example_audit write
+      - name: Generated files are committed and fresh
+        run: git diff --exit-code -- lean/generated
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-oracle
+          path: lean/.lake/build/bin/leantesting_example_oracle
+          retention-days: 3
+
+  dotnet:
+    name: .NET (${{ matrix.os }})
+    needs: lean
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Fetch the Lean oracle (differential tests)
+        if: runner.os == 'Linux'
+        uses: actions/download-artifact@v4
+        with:
+          name: lean-oracle
+          path: lean/.lake/build/bin
+      - name: Make the oracle executable
+        if: runner.os == 'Linux'
+        run: |
+          chmod +x lean/.lake/build/bin/leantesting_example_oracle
+          echo "LEANTESTING_REQUIRE_ORACLE=1" >> "$GITHUB_ENV"
+      - name: Format
+        run: dotnet format LeanTesting.slnx --verify-no-changes
+      - name: Build
+        run: dotnet build LeanTesting.slnx -c Release
+      - name: Test (with code coverage)
+        run: dotnet test LeanTesting.slnx -c Release --no-build --collect:"XPlat Code Coverage" --results-directory artifacts/coverage
+      - name: Coverage report
+        if: runner.os == 'Linux'
+        run: |
+          dotnet tool install -g dotnet-reportgenerator-globaltool
+          reportgenerator -reports:"artifacts/coverage/**/coverage.cobertura.xml" -targetdir:artifacts/coverage/report -reporttypes:"Html;MarkdownSummaryGithub;Cobertura" -assemblyfilters:"+LeanTesting.*;-*.Tests"
+          cat artifacts/coverage/report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Dogfood - inventory, proof-coverage gate and contracts
+        if: runner.os == 'Linux'
+        run: dotnet run --project src/LeanTesting.Tool -c Release --no-build --framework net10.0 -- verify --github
+      - name: Dogfood - proof coverage reports
+        if: runner.os == 'Linux'
+        run: |
+          dotnet run --project src/LeanTesting.Tool -c Release --no-build --framework net10.0 -- coverage --format cobertura --output artifacts/proofs/proof-coverage.cobertura.xml --min-percent 100
+          dotnet run --project src/LeanTesting.Tool -c Release --no-build --framework net10.0 -- coverage --format sarif --output artifacts/proofs/proof-coverage.sarif
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux'
+        with:
+          name: coverage
+          path: |
+            artifacts/coverage/report
+            artifacts/proofs
+
+  pack:
+    name: Pack
+    needs: dotnet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Pack
+        run: dotnet pack LeanTesting.slnx -c Release -o artifacts/packages /p:VersionSuffix=ci.${{ github.run_number }}
+      - name: Smoke-test the tool package
+        run: |
+          dotnet tool install --tool-path artifacts/tool --add-source artifacts/packages --prerelease LeanTesting.Tool
+          artifacts/tool/leantesting verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: artifacts/packages

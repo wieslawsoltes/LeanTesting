@@ -1,0 +1,8 @@
+<Project>
+  <ItemGroup>
+    <CompilerVisibleProperty Include="LeanTestingLawCatalog" />
+    <CompilerVisibleProperty Include="LeanTestingLawCatalogNamespace" />
+    <CompilerVisibleProperty Include="LeanTestingCoverAllFiles" />
+    <CompilerVisibleProperty Include="LeanTestingRoot" />
+  </ItemGroup>
+</Project>
