@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <IsPackable>true</IsPackable>
-    <PackageId>LeanTesting.CodeAnalysis</PackageId>
+    <PackageId>Lean.Testing.CodeAnalysis</PackageId>
     <Description>Roslyn-based bridge between C# code bases and Lean 4 proof suites: method inventories with decision points, law-anchor coverage with a ratchet gate, Cobertura/lcov/Markdown proof-coverage reports, source-contract checks, and verbatim file splitting with proof-anchor remapping.</Description>
     <RootNamespace>LeanTesting.CodeAnalysis</RootNamespace>
   </PropertyGroup>

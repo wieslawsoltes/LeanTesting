@@ -117,7 +117,7 @@ jobs:
         run: dotnet pack LeanTesting.slnx -c Release -o artifacts/packages /p:VersionSuffix=ci.${{ github.run_number }}
       - name: Smoke-test the tool package
         run: |
-          dotnet tool install --tool-path artifacts/tool --add-source artifacts/packages --prerelease LeanTesting.Tool
+          dotnet tool install --tool-path artifacts/tool --add-source artifacts/packages --prerelease Lean.Testing.Tool
           artifacts/tool/leantesting verify
       - uses: actions/upload-artifact@v4
         with:

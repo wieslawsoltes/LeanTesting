@@ -5,8 +5,8 @@ title: "xUnit integration"
 # xUnit integration
 
 ```xml
-<PackageReference Include="LeanTesting.Xunit" Version="0.1.0" />      <!-- xUnit v2 -->
-<PackageReference Include="LeanTesting.Xunit.V3" Version="0.1.0" />   <!-- xUnit v3 -->
+<PackageReference Include="Lean.Testing.Xunit" Version="0.1.0" />      <!-- xUnit v2 -->
+<PackageReference Include="Lean.Testing.Xunit.V3" Version="0.1.0" />   <!-- xUnit v3 -->
 ```
 
 Both packages expose the same API in the `LeanTesting.Xunit` namespace. The test project finds

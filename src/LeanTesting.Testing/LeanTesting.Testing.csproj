@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
     <IsPackable>true</IsPackable>
-    <PackageId>LeanTesting.Testing</PackageId>
+    <PackageId>Lean.Testing.Testing</PackageId>
     <RootNamespace>LeanTesting.Testing</RootNamespace>
     <Description>Test-framework-neutral helpers for checking .NET code against Lean 4 models: conformance vectors exported from Lean, exact rationals, a JSON-lines Lean oracle for differential testing, and proof-coverage, contract and inventory checks.</Description>
   </PropertyGroup>

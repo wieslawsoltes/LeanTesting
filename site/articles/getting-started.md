@@ -11,19 +11,19 @@ finished version.
 ## 1. Install
 
 ```bash
-dotnet tool install -g LeanTesting.Tool
+dotnet tool install -g Lean.Testing.Tool
 ```
 
 In the projects you prove:
 
 ```xml
-<PackageReference Include="LeanTesting.Analyzers" Version="0.1.0" PrivateAssets="all" />
+<PackageReference Include="Lean.Testing.Analyzers" Version="0.1.0" PrivateAssets="all" />
 ```
 
-In the test project (xUnit v2; use `LeanTesting.Xunit.V3` for xUnit v3):
+In the test project (xUnit v2; use the `Lean.Testing.Xunit.V3` package for xUnit v3):
 
 ```xml
-<PackageReference Include="LeanTesting.Xunit" Version="0.1.0" />
+<PackageReference Include="Lean.Testing.Xunit" Version="0.1.0" />
 ```
 
 Lean 4 is installed with [elan](https://github.com/leanprover/elan). Add the Lean package to your

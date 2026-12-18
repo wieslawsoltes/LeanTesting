@@ -5,7 +5,7 @@ title: "Command-line tool"
 # Command-line tool
 
 ```bash
-dotnet tool install -g LeanTesting.Tool      # or a local tool: dotnet new tool-manifest && dotnet tool install LeanTesting.Tool
+dotnet tool install -g Lean.Testing.Tool      # or a local tool: dotnet new tool-manifest && dotnet tool install Lean.Testing.Tool
 leantesting <command> [--config FILE] [options]
 ```
 

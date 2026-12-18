@@ -5,7 +5,7 @@ title: "Analyzers and source generator"
 # Analyzers and source generator
 
 ```xml
-<PackageReference Include="LeanTesting.Analyzers" Version="0.1.0" PrivateAssets="all" />
+<PackageReference Include="Lean.Testing.Analyzers" Version="0.1.0" PrivateAssets="all" />
 ```
 
 The package finds `leantesting.json` above the project, passes
