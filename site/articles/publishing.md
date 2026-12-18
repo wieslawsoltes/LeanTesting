@@ -1,3 +1,7 @@
+---
+title: "Publishing and versioning"
+---
+
 # Publishing and versioning
 
 LeanTesting is released from tags `v<major>.<minor>.<patch>` by `.github/workflows/release.yml`,

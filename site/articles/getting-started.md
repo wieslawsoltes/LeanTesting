@@ -1,3 +1,7 @@
+---
+title: "Getting started"
+---
+
 # Getting started
 
 This walk-through links one C# method to a Lean theorem, then lets the compiler, the test suite

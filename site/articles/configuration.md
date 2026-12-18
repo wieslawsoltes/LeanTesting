@@ -1,3 +1,7 @@
+---
+title: "Configuration (leantesting.json)"
+---
+
 # Configuration (`leantesting.json`)
 
 `leantesting` and `LeanTesting.Testing` look for `leantesting.json` in the current directory (or
@@ -9,6 +13,7 @@ available for editor completion:
 { "$schema": "https://wieslawsoltes.github.io/LeanTesting/schema/leantesting.schema.json" }
 ```
 
+{.table}
 | Setting | Default | Meaning |
 |---|---|---|
 | `leanDirectory` | `formal` | Lean (Lake) project with the proofs; oracles are looked up under its `.lake/build/bin` |

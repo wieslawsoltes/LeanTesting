@@ -1,3 +1,7 @@
+---
+title: "Architecture and integration points"
+---
+
 # Architecture and integration points
 
 LeanTesting treats a Lean 4 proof suite as a first-class part of a .NET build. This page explains
@@ -27,6 +31,7 @@ turn, never has to understand C#: the anchor is a path and a line range.
 
 ## Integration points
 
+{.table}
 | Bridge | Direction | When it runs | What it catches |
 |---|---|---|---|
 | Method inventory + coverage rule | C# → manifest | CI (`leantesting gate`) | a method with branches that no law models |

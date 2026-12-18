@@ -5,7 +5,7 @@ namespace LeanTesting.Analyzers;
 internal static class Descriptors
 {
     private const string Category = "LeanTesting";
-    private const string HelpBase = "https://wieslawsoltes.github.io/LeanTesting/articles/analyzers.html#";
+    private const string HelpBase = "https://wieslawsoltes.github.io/LeanTesting/articles/analyzers/#";
 
     public static readonly DiagnosticDescriptor UnknownLaw = new(
         "LT0001",

@@ -1,3 +1,7 @@
+---
+title: "Source contracts"
+---
+
 # Source contracts
 
 A proof models particular tokens of the code: a constant, an operator, the order of two checks.

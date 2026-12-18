@@ -1,3 +1,7 @@
+---
+title: "Proof coverage and the gate"
+---
+
 # Proof coverage and the gate
 
 ## The rule
@@ -35,6 +39,7 @@ leantesting coverage --format sarif --output proof-coverage.sarif
 leantesting coverage --format json
 ```
 
+{.table}
 | Format | Use it with |
 |---|---|
 | Cobertura | ReportGenerator, Azure DevOps, GitLab, Codecov (`flags: proofs`) |

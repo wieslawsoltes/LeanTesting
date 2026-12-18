@@ -1,3 +1,7 @@
+---
+title: "Differential testing with a Lean oracle"
+---
+
 # Differential testing with a Lean oracle
 
 Vectors check the cases someone exported. An *oracle* checks any input: the executable Lean model

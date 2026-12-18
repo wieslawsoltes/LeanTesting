@@ -1,3 +1,7 @@
+---
+title: "CI recipes"
+---
+
 # CI recipes
 
 ## GitHub Actions
@@ -17,7 +21,7 @@ jobs:
           path: |
             ~/.elan/toolchains
             formal/.lake
-          key: lean-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/**/*.lean') }}
+          key: lean-${{ '{{' }} hashFiles('formal/lean-toolchain', 'formal/lakefile.toml', 'formal/**/*.lean') {{ '}}' }}
       - name: Build and audit the proofs
         working-directory: formal
         run: |

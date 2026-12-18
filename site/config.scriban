@@ -1,0 +1,39 @@
+# LeanTesting documentation site, built with Lunet (https://lunet.io):
+#   cd site && lunet build     (output: site/.lunet/build/www)
+#   cd site && lunet serve     (http://localhost:4000, live reload)
+extend "lunet-io/templates"
+
+site_project_baseurl = "https://wieslawsoltes.github.io"
+site_project_basepath = "/LeanTesting"
+
+site_project_name = "LeanTesting"
+site_project_description = "Lean 4 proofs for .NET code: Roslyn proof coverage, compile-time [LeanLaw] analyzers, xUnit integration and Lean-oracle differential testing."
+site_project_logo_path = "/img/leantesting-logo.svg"
+site_project_social_banner_path = "/img/leantesting-social-banner.png"
+site_project_banner_background_path = "/img/leantesting-banner.svg"
+site_project_favicon_path = "/favicon.ico"
+site_project_package_id = "LeanTesting.Tool"
+site_project_github_user = "wieslawsoltes"
+site_project_github_repo = "LeanTesting"
+site_project_owner_name = "Wiesław Šoltés"
+site_project_owner_alias = "wieslawsoltes"
+site_project_owner_url = "https://github.com/wieslawsoltes"
+
+site_project_init
+
+# .NET API reference, extracted from the packable libraries.
+with api.dotnet
+    title = "LeanTesting .NET API Reference"
+    path = "/api"
+    menu_name = "api"
+    menu_title = "API Reference"
+    config = "Release"
+    properties = {
+        TargetFramework: "net10.0"
+    }
+    projects = [
+        { name: "LeanTesting.CodeAnalysis", path: "../src/LeanTesting.CodeAnalysis/LeanTesting.CodeAnalysis.csproj" },
+        { name: "LeanTesting.Testing", path: "../src/LeanTesting.Testing/LeanTesting.Testing.csproj" },
+        { name: "LeanTesting.Xunit", path: "../src/LeanTesting.Xunit/LeanTesting.Xunit.csproj" }
+    ]
+end

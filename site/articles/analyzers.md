@@ -1,3 +1,7 @@
+---
+title: "Analyzers and source generator"
+---
+
 # Analyzers and source generator
 
 ```xml
@@ -14,6 +18,7 @@ exists, and adds:
   the law's summary and anchor as XML documentation;
 * the diagnostics below.
 
+{.table}
 | MSBuild property | Default | Meaning |
 |---|---|---|
 | `LeanTestingRoot` | directory of the nearest `leantesting.json` | root for anchored paths |

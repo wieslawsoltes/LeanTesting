@@ -211,7 +211,7 @@ public static class CoverageReports
                             ["id"] = "LT0003",
                             ["name"] = "MethodNotCoveredByLeanLaw",
                             ["shortDescription"] = new JsonObject { ["text"] = "Method is not covered by a Lean law" },
-                            ["helpUri"] = "https://wieslawsoltes.github.io/LeanTesting/articles/analyzers.html#lt0003",
+                            ["helpUri"] = "https://wieslawsoltes.github.io/LeanTesting/articles/analyzers/#lt0003",
                         }),
                     },
                 },

@@ -1,3 +1,7 @@
+---
+title: "Splitting large files"
+---
+
 # Splitting large files
 
 Small files make small proof modules. `leantesting split` moves whole members of large types into

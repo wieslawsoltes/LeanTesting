@@ -1,6 +1,8 @@
 ---
-_layout: landing
+title: "LeanTesting"
 ---
+
+<p class="text-center"><img src="img/leantesting-logo.svg" alt="LeanTesting logo" width="160" height="160"></p>
 
 # LeanTesting
 
@@ -9,6 +11,7 @@ keeps the two from drifting apart: every method with branches is linked to a ker
 theorem, the link is checked by the compiler and by CI, and tests replay and fuzz the code against
 the executable Lean models.
 
+{.table}
 | Package | What it gives you |
 |---|---|
 | [`LeanTesting.Tool`](articles/cli.md) | the `leantesting` .NET tool: method inventory, proof coverage (Markdown, JSON, Cobertura, lcov, SARIF), ratchet gate, source contracts, verbatim file splitting |

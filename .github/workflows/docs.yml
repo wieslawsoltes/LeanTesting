@@ -1,8 +1,12 @@
 name: Docs
 
+# Builds the Lunet site in site/ (including the .NET API reference extracted from src/) and
+# deploys it to GitHub Pages.
 on:
   push:
     branches: [ main ]
+  pull_request:
+    paths: [ 'site/**', 'src/**', '.github/workflows/docs.yml' ]
   workflow_dispatch:
 
 permissions:
@@ -11,8 +15,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -24,18 +28,17 @@ jobs:
           dotnet-version: |
             8.0.x
             10.0.x
-      - name: Build the libraries (API metadata needs them)
-        run: dotnet build LeanTesting.slnx -c Release
-      - name: DocFX
-        run: |
-          dotnet tool update -g docfx
-          docfx docs/docfx.json
-      - uses: actions/configure-pages@v5
+      - name: Install Lunet
+        run: dotnet tool install -g lunet
+      - name: Build site
+        working-directory: site
+        run: lunet build
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/_site
+          path: site/.lunet/build/www
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

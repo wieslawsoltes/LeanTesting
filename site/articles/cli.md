@@ -1,3 +1,7 @@
+---
+title: "Command-line tool"
+---
+
 # Command-line tool
 
 ```bash
@@ -5,6 +9,7 @@ dotnet tool install -g LeanTesting.Tool      # or a local tool: dotnet new tool-
 leantesting <command> [--config FILE] [options]
 ```
 
+{.table}
 | Command | Purpose |
 |---|---|
 | `init [--force]` | write `leantesting.json` with default settings |

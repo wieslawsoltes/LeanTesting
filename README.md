@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/wieslawsoltes/LeanTesting/main/assets/logo-256.png" alt="LeanTesting logo" width="128" height="128"></p>
+
 # LeanTesting
 
 **Lean 4 proofs for .NET code.** LeanTesting connects a C# code base to a Lean 4 proof suite and
@@ -37,6 +39,15 @@ its build fails on drift (LT0002/LT0003 are errors there), and the tests replay 
 differential-test it against the Lean oracle on random inputs.
 
 ## Building
+
+The documentation site lives in `site/` and is built with [Lunet](https://lunet.io):
+
+```bash
+dotnet tool install -g lunet
+cd site && lunet serve
+```
+
+## Building the code
 
 ```bash
 dotnet build LeanTesting.slnx -c Release

@@ -1,3 +1,7 @@
+---
+title: "The Lean package"
+---
+
 # The Lean package
 
 The `lean/` directory of the repository is a Lake package named `LeanTesting` (Lean 4.36, core

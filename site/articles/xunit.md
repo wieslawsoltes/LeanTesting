@@ -1,3 +1,7 @@
+---
+title: "xUnit integration"
+---
+
 # xUnit integration
 
 ```xml
